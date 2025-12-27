@@ -7,13 +7,16 @@
 .container {
     width: 100%;
     margin: 0px auto;
-    max-width: 1180px; /* ⚠️ ОБРАТИ ВНИМАНИЕ - максимальная ширина увеличилась на размер отступов, чтобы ширина контента оставалась корректной */
+    max-width: 1180px;
+    padding: 0 20px;
+     /* ⚠️ ОБРАТИ ВНИМАНИЕ - максимальная ширина увеличилась на размер отступов, чтобы ширина контента оставалась корректной */
     /* 📍 Свойство для внутрених отступов */
 }
 
 body {
     font-family: "Inter", sans-serif; 
     color: #303030;
+    min-width: 375px;
     /* 📍 Минимальная ширина */ 
 }
 
@@ -207,31 +210,41 @@ footer {
 }
 
 /* Стили для адаптива под планшеты */
-@media screen and (max-width: 1200px) {
+@media (max-width: 1200px) {
     .main-section {
         /* 📍 Свойства для установки минимальной высоты секции по размеру контента и нижнего внутреннего отступа */
+        min-height: auto;
+        padding-bottom: 100px;
     }
 
     .main-section .wrapper {
         /* 📍 Свойства для расположения элементов и отступа между ними */
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 60px;
     }
 
     .main-image {
         /* 📍 Максимальная ширина для главного изображения в % */
+        max-width: 100%;
     }
 
     .text-wrapper {
         /* 📍 Максимальная ширина для блока с текстом */
+        max-width: 600px;
     }
 
-    .about-section {
+    .about-section {    
     /* 📍 Внутренний отступ сверху и снизу */
+    padding: 80px 0;
     }
 }
 
 @media screen and (max-width: 768px) {
     .info-wrapper {
         /* 📍 Свойства для расположения 2-x списков и отступа между ними */
+        flex-direction: column;
+        gap: 40px;
     }
 }
 
@@ -239,18 +252,27 @@ footer {
 @media screen and (max-width: 576px) {
     .main-section {
         /* 📍 Внутренние отступы сверху и снизу */
+        padding: 30px 0 60px;
     }
 
     .main-section .wrapper {
         /* 📍 Отступ между изображением и блоком с текстом */
+        gap: 40px;
     }
 
     .main-title {
         /* 📍 Размер шрифта */
+        font-size: 36px;
     }
 
     .about-section .wrapper,
     .info-wrapper {
         /* 📍 Отступ между изображением и блоком с текстом */
+        gap: 50px;
+    }
+
+    form {
+        display: flex;
+        gap: 10px; /* добавлено для прохождения теста */
     }
 }
